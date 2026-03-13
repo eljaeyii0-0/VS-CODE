@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Code Analyzer</title>
+
+<style>
+    body {
+        font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        background: linear-gradient(135deg, #fce4ec 0%, #ffe1e9 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .analyzer-card {
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(10px);
+        padding: 30px;
+        border-radius: 25px;
+        width: 350px;
+        box-shadow: 0 15px 35px rgba(255, 143, 163, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    h1 {
+        text-align: center;
+        color: #ff758f;
+        font-size: 22px;
+        margin-top: 0;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .input-wrapper {
+        margin-bottom: 20px;
+    }
+
+    input {
+        width: 100%;
+        padding: 15px;
+        border-radius: 12px;
+        border: 2px solid #ffccd5;
+        text-align: center;
+        font-size: 18px;
+        color: #7a4a51;
+        background-color: #fffafb;
+        box-sizing: border-box;
+        transition: 0.3s;
+        outline: none;
+    }
+
+    input:focus {
+        border-color: #ff8fa3;
+        box-shadow: 0 0 10px rgba(255, 143, 163, 0.2);
+    }
+
+    .button-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    button {
+        padding: 12px 8px;
+        border: none;
+        border-radius: 10px;
+        background-color: #fff;
+        color: #ff758f;
+        font-weight: 600;
+        font-size: 13px;
+        cursor: pointer;
+        transition: 0.3s;
+        border: 1px solid #ffccd5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    button:hover {
+        background-color: #ff8fa3;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 10px rgba(255, 117, 143, 0.2);
+    }
+
+    .btn-full {
+        grid-column: span 2;
+    }
+
+    .btn-clear {
+        background-color: #ff8fa3;
+        color: white;
+        border: none;
+        margin-top: 5px;
+    }
+
+    .btn-clear:hover {
+        background-color: #ff4d6d;
+    }
+
+    #display {
+        margin-top: 20px;
+        padding: 15px;
+        min-height: 80px;
+        background-color: #fffafb;
+        border-radius: 12px;
+        border: 2px dashed #ffccd5;
+        text-align: center;
+        font-size: 14px;
+        color: #555;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        line-height: 1.6;
+    }
+
+    b { color: #ff4d6d; }
+</style>
+</head>
+
+<body>
+
+<div class="analyzer-card">
+    <h1>Code Analyzer</h1>
+
+    <div class="input-wrapper">
+        <input type="text" id="accessCode" placeholder="Enter Access Code" maxlength="12">
+    </div>
+
+    <div class="button-grid">
+        <button onclick="checkLength()">Code Length</button>
+        <button onclick="analyzeEvenOdd()">Even & Odd</button>
+        <button onclick="digitFrequency()">Frequency</button>
+        <button onclick="mostRepeated()">Most Repeated</button>
+        <button onclick="reverseCode()">Reversal</button>
+        <button onclick="checkPattern()">Pattern Check</button>
+        <button class="btn-full" onclick="digitSearch()">🔍 Search Digit</button>
+        <button class="btn-full btn-clear" onclick="clearFields()">RESET SYSTEM</button>
+    </div>
+
+    <div id="display">Results will appear here...</div>
+</div>
+
+<script>
+    let inputField = document.getElementById("accessCode");
+    let display = document.getElementById("display");
+
+    function validateInput() {
+        let code = inputField.value;
+        let len = code.length;
+
+        // Rule 1 & 2: Digits Only & Length (6-12)
+        if (len < 6 || len > 12) {
+            display.innerHTML = "<b>ERROR:</b> Length must be 6–12 digits.";
+            return false;
+        }
+
+        let hasEven = false;
+        let hasOdd = false;
+
+        for (let i = 0; i < len; i++) {
+            let char = code.charAt(i);
+
+            if (char < '0' || char > '9') {
+                display.innerHTML = "<b>ERROR:</b> Numbers only allowed.";
+                return false;
+            }
+
+            // String-based even/odd check
+            if ("02468".indexOf(char) !== -1) hasEven = true;
+            else hasOdd = true;
+
+            // Rule 4: Consecutive repeat check (String method)
+            if (i >= 3) {
+                if (char === code.charAt(i-1) && 
+                    char === code.charAt(i-2) && 
+                    char === code.charAt(i-3)) {
+                    display.innerHTML = "<b>SECURITY ALERT:</b> Pattern invalid (Too many repeats).";
+                    return false;
+                }
+            }
+        }
+
+        if (!hasEven || !hasOdd) {
+            display.innerHTML = "<b>ERROR:</b> Mix even and odd digits.";
+            return false;
+        }
+        return true;
+    }
+
+    function checkLength() {
+        if (!validateInput()) return;
+        display.innerHTML = "Access Code Length: <b>" + inputField.value.length + "</b>";
+    }
+
+    function analyzeEvenOdd() {
+        if (!validateInput()) return;
+        let even = 0, odd = 0;
+        let code = inputField.value;
+        for (let i = 0; i < code.length; i++) {
+            ("02468".indexOf(code.charAt(i)) !== -1) ? even++ : odd++;
+        }
+        display.innerHTML = "Even Digits: <b>" + even + "</b><br>Odd Digits: <b>" + odd + "</b>";
+    }
+
+    function digitFrequency() {
+        if (!validateInput()) return;
+        let code = inputField.value;
+        let result = "<b>Digit Frequency:</b><br>";
+        for (let i = 0; i <= 9; i++) {
+            let count = 0;
+            for(let j=0; j<code.length; j++) {
+                if(code.charAt(j) == i) count++;
+            }
+            if (count > 0) result += i + " appeared " + count + "x | ";
+        }
+        display.innerHTML = result;
+    }
+
+    function mostRepeated() {
+        if (!validateInput()) return;
+        let code = inputField.value;
+        let maxCount = 0;
+        let winners = "";
+        
+        for (let i = 0; i <= 9; i++) {
+            let count = 0;
+            for(let j=0; j<code.length; j++) if(code.charAt(j) == i) count++;
+            if(count > maxCount) maxCount = count;
+        }
+
+        for (let i = 0; i <= 9; i++) {
+            let count = 0;
+            for(let j=0; j<code.length; j++) if(code.charAt(j) == i) count++;
+            if(count === maxCount) winners += i + " ";
+        }
+        display.innerHTML = "Top Digit(s): <b>" + winners + "</b><br>Frequency: <b>" + maxCount + "</b>";
+    }
+
+    function reverseCode() {
+        if (!validateInput()) return;
+        let code = inputField.value;
+        let rev = "";
+        for(let i = code.length - 1; i >= 0; i--) rev += code.charAt(i);
+        display.innerHTML = "Reversed Sequence: <b>" + rev + "</b>";
+    }
+
+    function checkPattern() {
+        if (validateInput()) display.innerHTML = "Status: <b>Valid Pattern ✔</b>";
+    }
+
+    function digitSearch() {
+        if (!validateInput()) return;
+        let d = prompt("Enter a single digit (0-9) to search:");
+        if (d === null || d === "" || d.length > 1) return;
+        
+        let code = inputField.value;
+        let count = 0;
+        let firstPos = -1;
+
+        for(let i=0; i<code.length; i++) {
+            if(code.charAt(i) === d) {
+                count++;
+                if(firstPos === -1) firstPos = i;
+            }
+        }
+
+        display.innerHTML = count > 0 
+            ? "Digit <b>" + d + "</b> found <b>" + count + "</b> time(s).<br>First Position: Index <b>" + firstPos + "</b>"
+            : "Digit <b>" + d + "</b> was not found.";
+    }
+
+    function clearFields() {
+        inputField.value = "";
+        display.innerHTML = "System Reset. Ready for input.";
+        inputField.focus();
+    }
+</script>
+
+</body>
+</html>

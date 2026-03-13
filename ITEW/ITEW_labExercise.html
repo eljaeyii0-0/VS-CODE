@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Electricity Bill Computation System</title>
+</head>
+
+<body>
+    <h3>Electricity Bill Computation System</h3>
+
+    <label>Units Consumed (kWh):</label><br>
+
+    <input type="text" id="units"><br><br>
+    <label>Household Type:</label><br>
+
+    <input type="radio" name="houseType" id="residential" checked> Residential<br>
+    <input type="radio" name="houseType" id="commercial"> Commercial<br><br>
+
+    <label>
+        <input type="checkbox" id="energySaver">
+        Uses Energy-Saving Appliances
+    </label><br><br>
+
+    <label>Billing Month Category:</label><br>
+    <select id="monthType">
+        <option value="regular" selected>Regular Month</option>
+        <option value="offpeak">Off-Peak Month</option>
+        <option value="peak">Peak Month</option>
+    </select><br><br>
+
+    <button onclick="processBill()">Process Bill</button>
+
+    <p id="output"></p>
+    <script>
+        // Function to compute base cost based on tiered pricing
+        function computeUnitCost(units) {
+            let cost = 0;
+            for (let i = 1; i <= units; i++) {
+                if (i <= 100) {
+                    cost = cost + 5;
+                } else {
+                    cost = cost + 7;
+                }
+            }
+            return cost;
+        }
+        // Main function to process the electricity bill
+        function processBill() {
+            // Get units consumed
+            let units = document.getElementById("units").value;
+            // Compute base cost using tiered pricing
+            let baseCost = computeUnitCost(units);
+            // Determine household type factor
+            let houseType = "Residential";
+            let houseFactor = 1.0;
+            if (document.getElementById("commercial").checked) {
+                houseType = "Commercial";
+                houseFactor = 1.2; // 20% increase for commercial
+            }
+            // Apply household factor
+
+            let costAfterHouseFactor = baseCost * houseFactor;
+            // Energy-saving appliance discount
+            let energyDiscount = 0;
+            if (document.getElementById("energySaver").checked) {
+                energyDiscount = costAfterHouseFactor * 0.05;
+            }
+            let costAfterEnergy = costAfterHouseFactor - energyDiscount;
+            // Billing month adjustment
+            let monthType = document.getElementById("monthType").value;
+            let finalCost = costAfterEnergy;
+            let monthAdjustmentText = "No Month Adjustment Applied";
+            if (monthType === "offpeak") {
+                finalCost = finalCost - (finalCost * 0.10);
+                monthAdjustmentText = "Off-Peak Discount Applied (10%)";
+            } else if (monthType === "peak") {
+                finalCost = finalCost + (finalCost * 0.10);
+                monthAdjustmentText = "Peak Month Surcharge Applied (10%)";
+            }
+            // Display results
+            let result = "";
+            result += "Units Consumed: " + units + " kWh<br>";
+            result += "Household Type: " + houseType + "<br>";
+            result += "Household Type Factor: " + houseFactor + "<br>";
+            result += "Base Charge: ₱" + baseCost + "<br>";
+            result += "Cost after Household Type Factor: ₱" + costAfterHouseFactor + "<br>";
+            result += "Energy-Saving Discount: ₱" + energyDiscount + "<br>";
+            result += monthAdjustmentText + "<br>";
+            result += "<strong>Total Electricity Bill: ₱" + finalCost + "</strong>";
+            document.getElementById("output").innerHTML = result;
+        }
+    </script>
+</body>
+
+</html>

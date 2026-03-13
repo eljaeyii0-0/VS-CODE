@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Salary</title>
+</head>
+<body>
+    <h1>EMPLOYEE PAYROLL SYSTEM</h1>
+
+    <label>Full Name: </label>
+    <input type="text" id="fName"> <br> <br>
+
+    <label>Total hours worked: </label>
+    <input type="text" id="hours"> <br> <br>
+
+    <label>Employment Status: </label>
+    <input type="radio" name="status" id="probationary" checked>Probationary
+    <input type="radio" name="status" id="regular">Regular (15% bonus)<br> <br>
+
+    <label>
+        <input type="checkbox" id="sssMember"> SSS Member ($500 Deduction) <br> <br>
+    </label>
+
+    <label>Tax Category: </label>
+    <select id="taxCategory">
+        <option value="low">Low Income (5% Tax)</option>
+        <option value="average">Average Income (10% Tax)</option>
+        <option value="high">High Income (15% Tax)</option>
+    </select>
+
+    <button onclick="processSalary()">Process</button> <br>
+
+    <p id="output">Output will display here...</p>
+
+    <script>
+        function processSalary() {
+            let fName = document.getElementById("fName").value;
+            let hours = Number(document.getElementById("hours").value);
+
+            let grossPay = 0;
+            for (let i = 1; i <= hours; i++) {
+                if (i <= 160) {
+                    grossPay = grossPay + 200;
+                } else {
+                    grossPay = grossPay + 300;
+                }
+            }
+
+            let statusLabel = "Probationary";
+            let statusBonus = 0;
+
+            if(document.getElementById("regular").checked) {
+                statusLabel = "Regular";
+                statusBonus = grossPay * 0.15;
+            }
+            let payAfterStatus = grossPay + statusBonus;
+
+            let sssDeduction = 0;
+            if (document.getElementById("sssMember").checked) {
+                sssDeduction = 500;
+            }
+            let payAfterSSS= payAfterStatus - sssDeduction;
+
+            let taxType = document.getElementById("taxCategory").value;
+            let taxPercent = 0;
+            if (taxType === "low") {
+                taxPercent = 0.05;
+            } else if (taxType === "average") {
+                taxPercent = 0.10
+            } else if (taxType === "high") {
+                taxPercent = 0.15;
+            }
+
+            let taxAmount = payAfterSSS * taxPercent;
+            let finalNetSalary = payAfterSSS - taxAmount;
+
+            let result = "";
+            result += "Full Name: " + fName + "<br>";
+            result += "Total Hours: " + hours + "<br>";
+            result += "Status: " + statusLabel + " (Bonus: $" + statusBonus + ")<br>";
+            result += "SSS Deduction: $" + sssDeduction + "<br>";
+            result += "Tax Deduction (" + (taxPercent * 100) + "%): $" + taxAmount + "<br>";
+            result += "<strong>Final Net Salary: $" + finalNetSalary + "</strong>";
+            
+            document.getElementById("output").innerHTML = result;
+        }
+    </script>
+</body>
+</html>

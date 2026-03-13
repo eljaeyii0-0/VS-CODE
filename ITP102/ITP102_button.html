@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funny Buttons</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            text-align: center;
+            padding: 50px;
+            transition: background-color 0.5s;
+        }
+
+        h1 {
+            color: rgb(249, 119, 141);
+        }
+
+        button {
+            font-size: 16px;
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .Angry {
+            background-color: red;
+            color: white;
+        }
+
+        .Crazy {
+            background-color: green;
+            color: black;
+        }
+
+        .Lazy {
+            background-color: gray;
+            color: white;
+        }
+
+        .Happy {
+            background-color: rgb(204, 180, 0);
+            color: white;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        #happyQuote {
+            margin-top: 10px;
+            font-size: 1.2em;
+            color: #FF5722;
+        }
+
+        #gif {
+            display: block;
+            margin: 20px auto;
+            border: 2px solid #a29999;
+            border-radius: 10px;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            top: 0;
+            animation: fall 2s linear forwards;
+            z-index: 9999;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Nañoz, Leann Jae C.</h1>
+
+    <button class="Lazy" onclick="LazyAction()">Lazy Button</button>
+    <button class="Crazy" onclick="CrazyAction()">Crazy Button</button>
+    <button class="Angry" onclick="AngryAction()">Angry Button</button>
+    <button class="Happy" onclick="happyMessage()">Happy Button</button>
+
+    <div id="message"></div>
+    <div id="happyQuote"></div>
+    <img id="gif" src="" alt="reaction gif" width="200" style="display:none;">
+
+    <script>
+        function resetEffects() {
+            const gif = document.getElementById("gif");
+            const quoteDiv = document.getElementById("happyQuote");
+            document.getElementById("message").innerHTML = "";
+            if (quoteDiv) quoteDiv.textContent = "";
+            document.body.style.backgroundColor = "#f0f0f0";
+            gif.style.display = "none";
+            gif.src = "";
+        }
+
+        // HAPPY BUTTON
+        function happyMessage() {
+            resetEffects();
+
+            alert("You clicked the Happy Button! Smile: it's free therapy.😊");
+
+            const gif = document.getElementById("gif");
+            gif.src = "https://media3.giphy.com/media/v1.Y2lkPTZjMDliOTUyZWFucW1udm04MzkzcXZsemVqeHN2czQ2Z2lqYmk3eGloOWx2anZ4OSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/YdymLnBeyr70rfKqAj/200w.gif";
+            gif.style.display = "block";
+
+            // Random background color
+            const colors = ["#FFEB3B", "#FFCDD2", "#C8E6C9", "#B3E5FC", "#E1BEE7"];
+            document.body.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+
+            // Random happy quote
+            const happyQuotes = [
+                "Happiness is homemade. 🏡",
+                "Smile and the world smiles with you! 😄",
+                "Every day may not be good, but there's something good in every day. 🌞",
+                "Dance like nobody's watching! 💃",
+                "You are awesome, just as you are! 🌟"
+            ];
+            const quoteDiv = document.getElementById("happyQuote");
+            if (quoteDiv) {
+                const quote = happyQuotes[Math.floor(Math.random() * happyQuotes.length)];
+                quoteDiv.textContent = quote;
+            }
+
+            // Play happy sound
+            const audio = new Audio("https://www.soundjay.com/human/applause-01.mp3");
+            audio.play();
+
+            // Confetti
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement("div");
+                confetti.classList.add("confetti");
+                confetti.style.left = Math.random() * window.innerWidth + "px";
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 2000);
+            }
+        }
+
+        // ANGRY BUTTON
+        function AngryAction() {
+            resetEffects();
+
+            const msg = document.getElementById("message");
+            msg.innerHTML = "STOP CLICKING ME!!!🤬";
+
+            alert("You clicked the Angry Button!😡");
+
+            const gif = document.getElementById("gif");
+            gif.src = "https://media1.tenor.com/m/O7_ZgFSBGZIAAAAd/angry-cat-sour-cat.gif";
+            gif.style.display = "block";
+
+            // 1. Flash background red repeatedly
+            const colors = ["#ff0000", "#ff4d4d", "#ff6666"];
+            let i = 0;
+            const flashBg = setInterval(() => {
+                document.body.style.backgroundColor = colors[i % colors.length];
+                i++;
+            }, 200);
+
+            // Stop flashing after 3 seconds
+            setTimeout(() => {
+                clearInterval(flashBg);
+                document.body.style.backgroundColor = "#f0f0f0"; // reset to normal
+            }, 3000);
+
+            // 2. Make the button shake
+            const angryBtn = document.querySelector(".Angry");
+            let shakeTimes = 0;
+            const shake = setInterval(() => {
+                angryBtn.style.transform = `translate(${Math.random() * 10 - 5}px, ${Math.random() * 10 - 5}px)`;
+                shakeTimes++;
+                if (shakeTimes > 15) {
+                    clearInterval(shake);
+                    angryBtn.style.transform = "translate(0,0)";
+                }
+            }, 50);
+
+            // 3. Show flying angry emojis
+            for (let j = 0; j < 10; j++) {
+                const emoji = document.createElement("div");
+                emoji.textContent = "😡";
+                emoji.style.position = "absolute";
+                emoji.style.left = Math.random() * window.innerWidth + "px";
+                emoji.style.top = Math.random() * window.innerHeight + "px";
+                emoji.style.fontSize = "30px";
+                emoji.style.zIndex = 9999;
+                document.body.appendChild(emoji);
+
+                // remove after 2 seconds
+                setTimeout(() => emoji.remove(), 2000);
+            }
+
+            // 4. Play angry sound
+            const audio = new Audio("https://www.soundjay.com/button/beep-10.mp3"); // short angry beep
+            audio.play();
+        }
+
+
+        // CRAZY BUTTON
+        function CrazyAction() {
+            resetEffects();
+
+            const msg = document.getElementById("message");
+            msg.innerHTML = "🤪 CRAZY MODE ACTIVATED!";
+
+            const colors = ["pink", "cyan", "orange", "lightgreen", "yellow", "magenta", "lime"];
+
+            let crazyBg = setInterval(() => {
+                document.body.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            }, 300);
+
+            let moveMsg = setInterval(() => {
+                msg.style.position = "relative";
+                msg.style.left = Math.floor(Math.random() * 300 - 150) + "px";
+                msg.style.top = Math.floor(Math.random() * 100 - 50) + "px";
+            }, 200);
+
+            let popGifInterval = setInterval(() => {
+                const popGif = document.createElement("img");
+                popGif.src = "https://media.tenor.com/A9beRqnETysAAAAM/crazy-cat-insane-cat.gif";
+                popGif.style.width = "100px";
+                popGif.style.position = "absolute";
+                popGif.style.left = Math.random() * (window.innerWidth - 100) + "px";
+                popGif.style.top = Math.random() * (window.innerHeight - 100) + "px";
+                popGif.style.zIndex = 1000;
+                document.body.appendChild(popGif);
+                setTimeout(() => popGif.remove(), 3000);
+            }, 500);
+
+            setTimeout(() => {
+                clearInterval(crazyBg);
+                clearInterval(moveMsg);
+                clearInterval(popGifInterval);
+                resetEffects();
+            }, 10000);
+
+            const gif = document.getElementById("gif");
+            gif.src = "https://media.tenor.com/A9beRqnETysAAAAM/crazy-cat-insane-cat.gif";
+            gif.style.display = "block";
+        }
+
+        // LAZY BUTTON
+        function LazyAction() {
+            resetEffects();
+
+            const msg = document.getElementById("message");
+            msg.style.opacity = 0;
+            msg.innerHTML = "I'm too lazy.... wait a bit 😴";
+
+            // Fade in the text
+            let opacity = 0;
+            const fadeIn = setInterval(() => {
+                opacity += 0.02;
+                msg.style.opacity = opacity;
+                if (opacity >= 1) clearInterval(fadeIn);
+            }, 100);
+
+            // GIF drifting diagonally
+            const gif = document.getElementById("gif");
+            gif.src = "https://media.tenor.com/nXNHCwBK_M4AAAAM/lazy-cat.gif";
+            gif.style.display = "block";
+            gif.style.position = "relative";
+            let driftX = 0;
+            let driftY = 0;
+            const driftInterval = setInterval(() => {
+                driftX += 0.3;
+                driftY += 0.2;
+                gif.style.top = driftY + "px";
+                gif.style.left = driftX + "px";
+                if (driftY >= 150) clearInterval(driftInterval);
+            }, 100);
+
+            // --------- Falling Emojis ---------
+            const emojis = ["😴", "😪", "💤", "😌", "😆", "😂", "😊"];
+            const emojiInterval = setInterval(() => {
+                const emojiCount = 5 + Math.floor(Math.random() * 5); // 5-10 emojis per batch
+
+                for (let i = 0; i < emojiCount; i++) {
+                    const emoji = document.createElement("div");
+                    emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    emoji.style.position = "absolute";
+                    emoji.style.left = Math.random() * window.innerWidth + "px";
+                    emoji.style.top = "0px";
+                    emoji.style.fontSize = 20 + Math.random() * 20 + "px"; // random size
+                    emoji.style.opacity = 0.6 + Math.random() * 0.4; // semi-transparent
+                    emoji.style.zIndex = 9999;
+                    document.body.appendChild(emoji);
+
+                    // Animate falling
+                    let posY = 0;
+                    const speed = 1 + Math.random() * 2; // different speeds
+                    const fall = setInterval(() => {
+                        posY += speed;
+                        emoji.style.top = posY + "px";
+                        if (posY > window.innerHeight) {
+                            clearInterval(fall);
+                            emoji.remove();
+                        }
+                    }, 20);
+                }
+            }, 300); // create new emojis every 0.3 sec
+
+            // Stop emoji rain after 12 seconds
+            setTimeout(() => clearInterval(emojiInterval), 12000);
+
+            // Background slowly changes
+            const colors = ["#f0f0f0", "#e8e8e8", "#e0e0e0"];
+            let colorIndex = 0;
+            const bgInterval = setInterval(() => {
+                document.body.style.backgroundColor = colors[colorIndex % colors.length];
+                colorIndex++;
+            }, 2000);
+
+            // Sleepy sound
+            const audio = new Audio("https://www.soundjay.com/nature/snore-01.mp3");
+            audio.play();
+
+            // Reset everything after 12 seconds
+            setTimeout(() => {
+                clearInterval(bgInterval);
+                resetEffects();
+            }, 12000);
+        }
+
+    </script>
+</body>
+
+</html>

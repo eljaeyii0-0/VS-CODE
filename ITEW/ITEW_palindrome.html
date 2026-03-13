@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LabQuiz</title>
+</head>
+<body>
+    <h1>Leann Jae Nanoz</h1>
+
+    <label>palindrome: </label>
+    <input type="text" id="txtName">
+
+    <button onclick="displayFunction()">DISPLAY</button>
+
+     <p id="pOutput"></p>
+
+    <script>
+        function displayFunction() {
+            let txtName = document.getElementById("txtName").value;
+            let pOutput = document.getElementById("pOutput");
+            pOutput.innerHTML = txtName;
+
+            //method chaining
+            let txtName2 = txtName.split("").reverse().join("");
+            console.log(txtName2);
+
+            //compare
+            if (txtName === txtName2) {
+                pOutput.innerHTML = txtName + " is a palindrome";
+            } else {
+                pOutput.innerHTML = txtName2 + " not a palindrome";
+            }
+
+
+        }
+
+    </script>
+</body>
+</html>
