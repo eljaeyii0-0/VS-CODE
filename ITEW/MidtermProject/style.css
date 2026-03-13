@@ -1,0 +1,118 @@
+/* General Styles */
+body {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 20px;
+}
+
+.main-title {
+    text-align: center;
+    color: #d4af37;
+    text-transform: uppercase;
+}
+
+h2, h3 {
+    color: #d4af37;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 2px solid #d4af37;
+    padding-bottom: 10px;
+}
+
+/* Containers */
+.box {
+    background-color: #262626;
+    border: 1px solid #d4af37;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* Form Elements */
+input[type="text"], select {
+    background-color: #333;
+    border: 1px solid #d4af37;
+    color: gold;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 4px;
+}
+
+.search-bar {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+input::placeholder {
+    color: #888;
+}
+
+/* Buttons Style */
+button {
+    background-color: #d4af37;
+    color: #1a1a1a;
+    border: none;
+    padding: 10px 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 4px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #f1d592;
+    box-shadow: 0 0 10px #d4af37;
+}
+
+/* Red / Clear Buttons Logic */
+#btnClearHistory, #btnClearInventory {
+    background-color: transparent;
+    color: #ff4d4d;
+    border: 1px solid #ff4d4d;
+    float: right; /* Inilipat dito ang inline float style */
+}
+
+#btnClearHistory:hover, #btnClearInventory:hover {
+    background-color: #ff4d4d;
+    color: white;
+    box-shadow: 0 0 10px #ff4d4d;
+}
+
+/* Table Styles */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background-color: #262626;
+}
+
+th {
+    background-color: #d4af37;
+    color: #1a1a1a;
+    text-transform: uppercase;
+    padding: 12px;
+    text-align: left;
+}
+
+td {
+    border-bottom: 1px solid #444;
+    padding: 12px;
+}
+
+tr:hover {
+    background-color: #333;
+}
+
+/* Status Indicators */
+.status-available {
+    color: #00ff00;
+    font-weight: bold;
+}
+
+.status-borrowed {
+    color: #ff4d4d;
+    font-weight: bold;
+}

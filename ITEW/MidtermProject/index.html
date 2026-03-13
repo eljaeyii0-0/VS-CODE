@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Library Management System | Black & Gold</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+
+    <h2 class="main-title">E-Library Management System</h2>
+    
+    <div class="box">
+        <h3>User Registration</h3>
+        <input type="text" id="txtName" placeholder="Enter Full Name">
+        <select id="selRoles">
+            <option value="Student">Student</option>
+            <option value="Librarian">Librarian</option>
+            <option value="Admin">Admin</option>
+        </select>
+        <button id="btnRegister">Register User</button>
+        <p>Logged in as: <b id="displayUser">None</b></p>
+    </div>
+
+    <div class="box">
+        <h3>Manage Books</h3>
+        <input type="text" id="txtTitle" placeholder="Book Title">
+        <input type="text" id="txtAuthor" placeholder="Book Author">
+        <select id="selCategory">
+            <option value="General">General</option>
+            <option value="Fiction">Fiction</option>
+            <option value="Non-Fiction">Non-Fiction</option>
+            <option value="Science">Science</option>
+            <option value="History">History</option>
+        </select>
+        <button id="btnAddBook">Add Book</button>
+        <br><br>
+        <input type="text" id="txtSearch" placeholder="Search Title, Author, or Category..." class="search-bar">
+    </div>
+
+    <div class="box">
+        <h3>Book Inventory 
+            <button id="btnClearInventory">Clear All Inventory</button>
+        </h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="bookList"></tbody>
+        </table>
+    </div>
+
+    <div class="box">
+        <h3>Borrowing History Report 
+            <button id="btnClearHistory">Clear History Log</button>
+        </h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Book Title</th>
+                    <th>Transaction</th>
+                    <th>Date & Time</th>
+                </tr>
+            </thead>
+            <tbody id="historyList"></tbody>
+        </table>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
